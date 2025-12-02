@@ -1,0 +1,336 @@
+:root{
+  --bg:#fdeff9;
+  --card:#ffffffee;
+  --accent:#ff74b8;
+  --accent-dark:#ff3f9d;
+  --muted:#f9dcec;
+  --text:#333;
+  --pill:#ffd6ec;
+  --shadow:0 10px 35px rgba(255, 110, 160, 0.13);
+}
+
+/* ---------------- GLOBAL ---------------- */
+*{
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(165deg,#fff 0%,#ffe6f3 40%,#ffd4ec 100%);
+  animation:bgPulse 8s infinite alternate ease-in-out;
+}
+@keyframes bgPulse{
+  from { background-position:0 0; }
+  to { background-position:0 200px; }
+}
+
+/* ---------------- PAGE WRAPPER ---------------- */
+.page{
+  display:flex;
+  justify-content:center;
+  padding:40px 18px;
+}
+
+.container{
+  width:100%;
+  max-width:980px;
+}
+
+/* ---------------- CARD ANIMATION ---------------- */
+@keyframes softPop{
+  from { transform:scale(0.96); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
+
+/* ---------------- UPLOADER CARD ---------------- */
+.uploaderCard{
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  padding:32px;
+  box-shadow:var(--shadow);
+  margin-bottom:26px;
+  animation:softPop .4s ease;
+  border:1px solid rgba(255, 135, 185, 0.15);
+}
+
+.uploaderCard h2{
+  font-size:22px;
+  font-weight:700;
+  margin:0 0 14px;
+  color:#222;
+  letter-spacing:-.5px;
+}
+
+/* Tabs */
+.tabsRow{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+.smallTag{
+  background:var(--muted);
+  padding:8px 14px;
+  font-size:12px;
+  color:#862a52;
+  border-radius:30px;
+  font-weight:600;
+  box-shadow:0 2px 6px rgba(0,0,0,0.07);
+}
+
+/* ---------------- DROP AREA ---------------- */
+.dropArea{
+  border:2px dashed var(--accent);
+  height:220px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:linear-gradient(180deg, #fff9fc 0%, #ffe6f3 100%);
+  transition:.25s ease;
+  box-shadow:inset 0 0 15px rgba(255,120,170,0.07);
+}
+.dropArea:hover{
+  transform:scale(1.02);
+  border-color:var(--accent-dark);
+}
+
+.dropArea.dragover{
+  background:linear-gradient(180deg,#fff0fa,#ffd3eb);
+  border-color:var(--accent-dark);
+  transform:scale(1.04);
+  box-shadow:0 0 20px rgba(255, 82, 159, 0.2);
+}
+
+.cloudIcon{
+  font-size:42px;
+  color:var(--accent-dark);
+  animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+  100%{ transform:translateY(0); }
+}
+
+.dropText{
+  font-size:16px;
+  font-weight:700;
+  color:#222;
+}
+.browseText{
+  font-size:14px;
+  color:#777;
+}
+.browseLink{
+  color:var(--accent-dark);
+  cursor:pointer;
+  font-weight:700;
+  text-decoration:underline;
+}
+
+/* ---------------- UPLOAD BUTTON ---------------- */
+.uploadBtn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+  color:white;
+  padding:12px 26px;
+  margin-top: 20px;
+  border:0;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s ease;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(255, 90, 160, 0.25);
+}
+.uploadBtn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 10px 22px rgba(255, 80, 150, 0.3);
+}
+.uploadBtn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* ---------------- PROGRESS ---------------- */
+.progressWrap{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin-top:14px;
+  padding-left:5px;
+}
+
+.progressText{
+  font-size:14px;
+  color:#ff4fa8;
+  font-weight:700;
+  min-width:40px;
+  text-align:left;
+}
+.placeholderIcon {
+  text-align: center;
+  font-size: 18px;
+  color: #c74d7b;
+  opacity: .8;
+}
+
+.progressBar{
+  height:8px;
+  width:240px;
+  background:#f0f0f0;
+  border-radius:9px;
+  overflow:hidden;
+}
+.progress{
+  background:linear-gradient(90deg,#ff4fa8,#ffb3d9);
+  width:20%;
+  transition:.25s ease;
+  height:100%;
+}
+
+/* ---------------- GALLERY ---------------- */
+.galleryRow{
+  display:flex;
+  gap:26px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.imageCard{
+  width:48%;
+  background:var(--card);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:softPop .35s ease;
+  border:1px solid rgba(255, 120, 170, 0.12);
+  transition:.25s;
+}
+.imageCard:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 25px rgba(255, 120, 175, 0.20);
+}
+
+.imgWrap {
+  width: 100%;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pill);
+  color: #b44;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+
+  /* beautiful placeholder */
+  border: 2px dashed #ff9ac9;
+  background: linear-gradient(180deg,#ffeaf5,#ffd6eb);
+}
+.imgWrap.placeholder {
+  min-width: 200px;
+  padding: 25px;
+  font-size: 15px;
+  color: #b66;
+  background: #ffd6ec;
+  border-radius: 12px;
+}
+
+.imgWrap.placeholder {
+  min-width: 160px;    
+  max-width: 90%;     
+  padding: 20px;        
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+
+.imgWrap img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;   /* full image, no crop */
+  transition:transform .3s;
+}
+
+.imgWrap img:hover{
+  transform:scale(1.06);
+}
+
+.cardActions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.linkBtn{
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:8px;
+  background:#fff;
+  color:var(--accent-dark);
+  border:1px solid #ffd2eb;
+  transition:.2s ease;
+}
+.linkBtn:hover{
+  background:var(--muted);
+}
+
+.linkBtn.danger{
+  color:#ff3d3d;
+  border-color:#ffb8b8;
+}
+.linkBtn.danger:hover{
+  background:#ffe3e3;
+}
+
+@media(max-width:700px){
+  .imageCard{ width:100%; }
+}
+/* ----------- Custom File Picker ------------ */
+.customFilePicker {
+  cursor: pointer;
+  padding: 7px 14px;
+  background: var(--accent-dark);
+  color: white;
+  font-weight: 700;
+  border-radius: 20px;
+  display: inline-block;
+  transition: .25s;
+  box-shadow: 0 4px 12px rgba(255, 80, 140, 0.25);
+}
+
+.customFilePicker:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.customFilePicker input {
+  display: none;  
+}
+
+#fileLabel {
+  font-size: 13px;
+}
+
+/* File name display */
+.selectedFileName {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #444;
+  font-weight: 600;
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pink Upload Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="./app.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <div class="container">
+      <section class="uploaderCard">
+        <h2>Upload shot</h2>
+
+        <div class="tabsRow">
+          <div class="smallTag">Images</div>
+          <div class="smallTag">GIFs</div>
+          <div class="smallTag">Videos</div>
+        </div>
+
+        <div id="dropArea" class="dropArea">
+          <div class="cloudIcon">☁</div>
+          <p class="dropText">Drag & drop to upload</p>
+
+          <p class="browseText">
+            or
+            <label class="customFilePicker">
+              <input id="fileInput" type="file" accept="image/*" />
+              <span id="fileLabel">browse</span>
+            </label>
+          </p>
+        </div>
+
+        <div class="actionsRow">
+          <div id="remaining" class="remaining"></div>
+          <div class="uploadBtnWrap">
+            <button id="uploadBtn" class="uploadBtn" disabled>Upload</button>
+          </div>
+        </div>
+
+        <div id="progressWrap" class="progressWrap hidden">
+          <div class="progressBar">
+            <div id="progress" class="progress"></div>
+          </div>
+          <div id="progressText" class="progressText">0%</div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="galleryRow" id="galleryRow">
+
+        <!-- SLOT 1 -->
+        <div class="imageCard" data-slot="slot1">
+          <div class="cardInner">
+            <div class="imgWrap placeholder">No image</div>
+
+            <div class="cardActions">
+              <button class="linkBtn addBtn" data-slot="slot1">Add Image</button>
+              <button class="linkBtn editBtn hidden" data-slot="slot1">Edit Image</button>
+              <button class="linkBtn danger deleteBtn hidden" data-slot="slot1">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLOT 2 -->
+        <div class="imageCard" data-slot="slot2">
+          <div class="cardInner">
+            <div class="imgWrap placeholder">No image</div>
+
+            <div class="cardActions">
+              <button class="linkBtn addBtn" data-slot="slot2">Add Image</button>
+              <button class="linkBtn editBtn hidden" data-slot="slot2">Edit Image</button>
+              <button class="linkBtn danger deleteBtn hidden" data-slot="slot2">Delete</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>
